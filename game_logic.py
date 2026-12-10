@@ -35,19 +35,22 @@ def play_game():
     display_game_state(mistakes, secret_word, guessed_letters)
 
     while mistakes < 4 and remaining_letters != 0:
-        guess = input("Guess a letter: ").lower()
+        while True:
+            guess = input("Guess a letter: ").lower()
+            if len(guess) != 1:
+                print("You must enter ONE letter!")
+            elif not guess.isalpha():
+                print("You must enter a letter!")
+            elif guess not in guessed_letters:
+                guessed_letters.append(guess)
 
-        if len(guess) != 1:
-            print("You must enter ONE letter!")
-        elif guess not in guessed_letters:
-            guessed_letters.append(guess)
-
-            if guess not in secret_word:
-                mistakes += 1
+                if guess not in secret_word:
+                    mistakes += 1
+                else:
+                    remaining_letters = remaining_letters - secret_word.count(guess)
+                break
             else:
-                remaining_letters = remaining_letters - secret_word.count(guess)
-        else:
-            print("You already guessed this letter!")
+                print("You already guessed this letter!")
 
         display_game_state(mistakes, secret_word, guessed_letters)
         print(f"Already guessed letters: {sorted(guessed_letters)}")
