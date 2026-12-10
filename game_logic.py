@@ -8,7 +8,7 @@ WORDS = ["python", "git", "github", "snowman", "meltdown"]
 
 def get_random_word():
     """Selects a random word from the list."""
-    return WORDS[random.randint(0, len(WORDS) - 1)]
+    return random.choice(WORDS)
 
 
 def display_game_state(mistakes, secret_word, guessed_letters):
@@ -34,7 +34,7 @@ def play_game():
     print("Welcome to Snowman Meltdown!")
     display_game_state(mistakes, secret_word, guessed_letters)
 
-    while mistakes < 4 and remaining_letters != 0:
+    while mistakes < len(WORDS) - 1 and remaining_letters != 0:
         while True:
             guess = input("Guess a letter: ").lower()
             if len(guess) != 1:
@@ -55,7 +55,7 @@ def play_game():
         display_game_state(mistakes, secret_word, guessed_letters)
         print(f"Already guessed letters: {sorted(guessed_letters)}")
 
-    if mistakes == 4:
+    if mistakes == len(WORDS) - 1:
         print("Oh no, the snowman melted.")
         print("The word was: ", secret_word)
     elif remaining_letters == 0:
